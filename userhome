@@ -1,0 +1,15 @@
+#!/bin/bash
+if [ "$1" == "--help" ]; then
+    echo "Usage: userhome [-f file] [username]"
+    exit 0
+fi
+USER="$1"
+if [ -z "$USER" ]; then
+    USER="$(id -un)"
+fi
+LINE="$(grep -E "^$USER:" /etc/passwd)"
+if [ -z "$LINE" ]; then
+    echo "Error: User not found"
+    exit 1
+fi
+echo "$LINE" | cut -d: -f6
