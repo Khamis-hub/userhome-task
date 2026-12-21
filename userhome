@@ -1,17 +1,41 @@
-
-
 #!/bin/bash
-if [ "$1" == "--help" ]; then
-    echo "Usage: userhome [-f file] [username]"
-    exit 0
-fi
-USER="$1"
+
+FILE="/etc/passwd"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --help)
+      echo "Usage: userhome [-f file] [username]"
+      exit 0
+      ;;
+    -f)
+      if [[ -z "$2" ]]; then
+        echo "Error: Option -f requires a file argument" >&2
+        exit 1
+      fi
+      FILE="$2"
+      shift 2
+      ;;
+    *)
+      USER="$1"
+      shift
+      ;;
+  esac
+done
+
 if [ -z "$USER" ]; then
-    USER="$(id -un)"
+  USER="$(id -un)"
 fi
-LINE="$(grep -E "^$USER:" /etc/passwd)"
+
+if [ ! -f "$FILE" ]; then
+  echo "Error: File not found" >&2
+  exit 1
+fi
+
+LINE="$(grep -E "^$USER:" "$FILE")"
 if [ -z "$LINE" ]; then
-    echo "Error: User not found"
-    exit 1
+  echo "Error: User not found" >&2
+  exit 1
 fi
+
 echo "$LINE" | cut -d: -f6
