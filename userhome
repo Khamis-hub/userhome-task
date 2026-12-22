@@ -24,7 +24,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [ -z "$TARGET_USER" ]; then
-  TARGET_USER="$(id -un)"
+  TARGET_USER="root"
 fi
 
 if [ ! -f "$FILE" ]; then
