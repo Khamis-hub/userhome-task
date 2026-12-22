@@ -24,8 +24,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [ -z "$TARGET_USER" ]; then
-  TARGET_USER="root"
+  TARGET_USER="$(id -un)"
 fi
+
 
 if [ ! -f "$FILE" ]; then
   echo "Error: File not found" >&2
