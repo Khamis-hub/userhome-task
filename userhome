@@ -17,14 +17,14 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     *)
-      USER="$1"
+      TARGET_USER="$1"
       shift
       ;;
   esac
 done
 
-if [ -z "$USER" ]; then
-  USER="root"
+if [ -z "$TARGET_USER" ]; then
+  TARGET_USER="$(id -un)"
 fi
 
 if [ ! -f "$FILE" ]; then
@@ -32,7 +32,7 @@ if [ ! -f "$FILE" ]; then
   exit 1
 fi
 
-LINE="$(grep -E "^$USER:" "$FILE")"
+LINE="$(grep -E "^$TARGET_USER:" "$FILE")"
 if [ -z "$LINE" ]; then
   echo "Error: User not found" >&2
   exit 1
